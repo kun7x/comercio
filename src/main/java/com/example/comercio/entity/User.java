@@ -31,6 +31,9 @@ public class User extends BaseEntity{
     @Column(nullable = false, unique = true, length = 150)
     private String email;
 
+    @Column(nullable = false)
+    private String password;
+
     @Column(nullable = false, unique = true, length = 15)
     private String phoneNumber;
 
@@ -39,7 +42,7 @@ public class User extends BaseEntity{
     private Role role= Role.CUSTOMER;
 
     @Column(nullable = false)
-    private boolean enabled= true;
+    private Boolean enabled= true;
 
     //addresses
     @OneToMany(
