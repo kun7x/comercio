@@ -2,6 +2,7 @@ package com.example.comercio.controller;
 
 import com.example.comercio.dto.category.CategoryRequest;
 import com.example.comercio.dto.category.CategoryResponse;
+import com.example.comercio.dto.common.PageResponse;
 import com.example.comercio.service.CategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -31,11 +32,33 @@ public class CategoryController {
     }
 
     @GetMapping
-    public ResponseEntity<List<CategoryResponse>> getAllCategories() {
+    public ResponseEntity<PageResponse<CategoryResponse>> getAllCategories(
+            @RequestParam(defaultValue = "0")
+            int page,
+            @RequestParam(defaultValue = "10")
+            int size,
+            @RequestParam(defaultValue = "id")
+            String sortBy,
+            @RequestParam(defaultValue = "asc")
+            String sortDir
+    ) {
 
         return ResponseEntity.ok(
-                categoryService.getAllCategories()
+
+                categoryService.getAllCategories(
+
+                        page,
+
+                        size,
+
+                        sortBy,
+
+                        sortDir
+
+                )
+
         );
+
     }
 
     @GetMapping("/{id}")

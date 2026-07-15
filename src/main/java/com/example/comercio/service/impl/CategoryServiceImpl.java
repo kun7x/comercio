@@ -2,6 +2,7 @@ package com.example.comercio.service.impl;
 
 import com.example.comercio.dto.category.CategoryRequest;
 import com.example.comercio.dto.category.CategoryResponse;
+import com.example.comercio.dto.common.PageResponse;
 import com.example.comercio.entity.Category;
 import com.example.comercio.exception.DuplicateResourceException;
 import com.example.comercio.exception.ResourceNotFoundException;
@@ -9,6 +10,10 @@ import com.example.comercio.mapper.CategoryMapper;
 import com.example.comercio.repository.CategoryRepository;
 import com.example.comercio.service.CategoryService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -70,12 +75,48 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<CategoryResponse> getAllCategories() {
+    public PageResponse<CategoryResponse> getAllCategories(
+            int page,
+            int size,
+            String sortBy,
+            String sortDir
+    ) {
 
-        return categoryRepository.findAll()
+        Sort sort = sortDir.equalsIgnoreCase("desc")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                sort
+        );
+
+        Page<Category> categoryPage =
+                categoryRepository.findAll(pageable);
+
+        List<CategoryResponse> content = categoryPage
+                .getContent()
                 .stream()
                 .map(categoryMapper::toResponse)
                 .toList();
+
+        return new PageResponse<>(
+
+                content,
+
+                categoryPage.getNumber(),
+
+                categoryPage.getSize(),
+
+                categoryPage.getTotalElements(),
+
+                categoryPage.getTotalPages(),
+
+                categoryPage.isLast()
+
+        );
+
     }
 
     @Override

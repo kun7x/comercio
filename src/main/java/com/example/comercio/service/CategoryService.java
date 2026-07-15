@@ -2,6 +2,7 @@ package com.example.comercio.service;
 
 import com.example.comercio.dto.category.CategoryRequest;
 import com.example.comercio.dto.category.CategoryResponse;
+import com.example.comercio.dto.common.PageResponse;
 
 import java.util.List;
 
@@ -15,6 +16,11 @@ public interface CategoryService {
 
     CategoryResponse getCategoryById(Long id);
 
-    List<CategoryResponse> getAllCategories();
+    PageResponse<CategoryResponse> getAllCategories(
+            int page,
+            int size,
+            String sortBy,
+            String sortDir
+    );
 
 }
